@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="FEELS — plataforma de descoberta musical que conecta músicas aos seus sentimentos. Every feeling has a soundtrack.">
+  <title>FEELS | Every feeling has a soundtrack</title>
+
+  <!-- Ícone da aba (SVG embutido, sem precisar de arquivo extra) -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b0912'/%3E%3Crect x='7' y='12' width='3' height='8' rx='1.5' fill='%23c4b5fd'/%3E%3Crect x='12.5' y='7' width='3' height='18' rx='1.5' fill='%238b5cf6'/%3E%3Crect x='18' y='10' width='3' height='12' rx='1.5' fill='%2360a5fa'/%3E%3Crect x='23.5' y='13' width='3' height='6' rx='1.5' fill='%23f472b6'/%3E%3C/svg%3E">
+
+  <!-- Fontes: Instrument Serif (títulos editoriais) e Manrope (textos) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Aplica o tema e o tamanho de fonte salvos ANTES da página aparecer (evita "piscar") -->
+  <script>
+    try {
+      if (localStorage.getItem("feels-theme") === "light") {
+        document.documentElement.setAttribute("data-theme", "light");
+      }
+    } catch (erro) { /* LocalStorage indisponível: segue com o tema escuro */ }
+  </script>
+</head>
+
+<body>
+  <!-- Link para pular direto ao conteúdo (acessibilidade para teclado e leitores de tela) -->
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+  <!-- ===================== CABEÇALHO ===================== -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#inicio" class="logo" aria-label="FEELS, ir para a página inicial">
+        <span class="logo-mark" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
+        <span class="logo-text">FEELS</span>
+      </a>
+
+      <nav id="main-nav" class="main-nav" aria-label="Navegação principal">
+        <ul>
+          <li><a href="#inicio" class="nav-link">Início</a></li>
+          <li><a href="#checkin" class="nav-link">Daily Check-in</a></li>
+          <li><a href="#descobrir" class="nav-link">Discover</a></li>
+          <li><a href="#contato" class="nav-link">Contato</a></li>
+          <li><a href="#login" class="nav-link nav-login" id="nav-login">Entrar</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-tools" role="group" aria-label="Ferramentas de acessibilidade">
+        <button type="button" id="font-decrease" class="tool-btn" aria-label="Diminuir tamanho da fonte">A−</button>
+        <button type="button" id="font-reset" class="tool-btn" aria-label="Tamanho de fonte padrão">A</button>
+        <button type="button" id="font-increase" class="tool-btn" aria-label="Aumentar tamanho da fonte">A+</button>
+        <button type="button" id="theme-toggle" class="tool-btn" aria-label="Ativar modo claro">
+          <!-- Ícone de sol (aparece no modo escuro) -->
+          <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <!-- Ícone de lua (aparece no modo claro) -->
+          <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+        </button>
+        <button type="button" id="menu-toggle" class="tool-btn menu-toggle" aria-expanded="false" aria-controls="main-nav" aria-label="Abrir menu">
+          <span class="menu-lines" aria-hidden="true"><span></span><span></span><span></span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="conteudo" tabindex="-1">
+
+    <!-- ===================== PÁGINA: INÍCIO ===================== -->
+    <section id="inicio" class="page" aria-labelledby="titulo-inicio">
+
+      <!-- Seção principal (hero) -->
+      <div class="container">
+        <div class="hero">
+          <img class="hero-bg" src="https://images.unsplash.com/photo-1506157786151-b8491531f063?auto=format&fit=crop&w=1600&q=70" alt="Plateia de um festival com as mãos para o alto sob luzes roxas">
+          <div class="hero-content">
+            <p class="eyebrow">Descoberta musical guiada por sentimentos</p>
+            <h1 id="titulo-inicio" tabindex="-1" class="hero-title">Every feeling has a <em>soundtrack.</em></h1>
+            <p class="hero-text">Conte como você está, compartilhe o momento que está vivendo e receba uma trilha sonora feita para você, com artistas, gêneros e melodias que você ainda não conhece.</p>
+            <div class="hero-actions">
+              <a href="#checkin" class="btn btn-primary">Começar Daily Check-in</a>
+              <a href="#descobrir" class="btn btn-ghost">Explorar músicas</a>
+            </div>
+          </div>
+
+          <!-- Cartão ilustrativo (apenas visual) -->
+          <aside class="hero-card" aria-label="Exemplo de recomendação do FEELS">
+            <p class="hero-card-label">Hoje você está sentindo</p>
+            <p class="hero-card-mood">Saudade <span>+</span> esperança</p>
+            <div class="wave" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+            <ul class="hero-card-list">
+              <li><span class="mini-cover" style="background:linear-gradient(135deg,#f59e0b,#7c2d12)"></span><span><strong>Fast Car</strong><small>Tracy Chapman · Folk</small></span></li>
+              <li><span class="mini-cover" style="background:linear-gradient(135deg,#475569,#7c3aed)"></span><span><strong>Tempo Perdido</strong><small>Legião Urbana · Rock Brasileiro</small></span></li>
+              <li><span class="mini-cover" style="background:linear-gradient(135deg,#a78bfa,#1e1b4b)"></span><span><strong>Ó Gente da Minha Terra</strong><small>Mariza · Fado</small></span></li>
+            </ul>
+          </aside>
+        </div>
+      </div>
+
+      <!-- Cards explicativos -->
+      <section class="section container" aria-labelledby="titulo-como">
+        <div class="section-head">
+          <p class="eyebrow">Como funciona</p>
+          <h2 id="titulo-como" class="section-title">Do sentimento à <em>descoberta</em></h2>
+          <p class="section-sub">O FEELS não toca só o que você já conhece. Ele usa o seu momento como ponto de partida para encontrar sons novos.</p>
+        </div>
+        <ol class="steps-grid">
+          <li class="info-card">
+            <span class="info-num">01</span>
+            <h3>Daily Check-in</h3>
+            <p>Quatro perguntas rápidas sobre o seu dia, sua energia e o que você quer sentir agora.</p>
+          </li>
+          <li class="info-card">
+            <span class="info-num">02</span>
+            <h3>Tell Your Story</h3>
+            <p>Escreva livremente sobre o que está vivendo. Identificamos os temas do seu relato.</p>
+          </li>
+          <li class="info-card">
+            <span class="info-num">03</span>
+            <h3>Choose Your Direction</h3>
+            <p>Você decide: mergulhar no sentimento, seguir em frente ou ficar no meio do caminho.</p>
+          </li>
+          <li class="info-card">
+            <span class="info-num">04</span>
+            <h3>Your Soundtrack</h3>
+            <p>Uma seleção com artistas de vários gêneros e países, explicando por que cada música foi escolhida.</p>
+          </li>
+        </ol>
+      </section>
+
+      <!-- Carrossel de imagens -->
+      <section class="section container" aria-labelledby="titulo-carrossel">
+        <div class="section-head">
+          <p class="eyebrow">Momentos</p>
+          <h2 id="titulo-carrossel" class="section-title">Experiências que viram <em>música</em></h2>
+        </div>
+
+        <div class="carousel" id="carousel" aria-roledescription="carrossel" aria-label="Momentos musicais">
+          <div class="carousel-viewport">
+            <ul class="carousel-track" id="carousel-track">
+              <!-- Slides gerados pelo JavaScript (ver script.js, seção CARROSSEL) -->
+            </ul>
+          </div>
+          <div class="carousel-controls">
+            <button type="button" class="round-btn" id="carousel-prev" aria-label="Slide anterior">
+              <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <div class="carousel-dots" id="carousel-dots" role="group" aria-label="Escolher slide"></div>
+            <button type="button" class="round-btn" id="carousel-next" aria-label="Próximo slide">
+              <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <button type="button" class="round-btn" id="carousel-pause" aria-label="Pausar troca automática">
+              <svg class="icon-pause" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M8 5v14M16 5v14" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>
+              <svg class="icon-play" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M8 5l11 7-11 7z" fill="currentColor"/></svg>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Playlists em destaque -->
+      <section class="section container" aria-labelledby="titulo-playlists">
+        <div class="section-head">
+          <p class="eyebrow">Curadoria</p>
+          <h2 id="titulo-playlists" class="section-title">Playlists em <em>destaque</em></h2>
+          <p class="section-sub">Clique em uma playlist para ver as faixas.</p>
+        </div>
+        <div class="playlist-grid" id="playlist-grid"></div>
+      </section>
+
+      <!-- Artistas recomendados -->
+      <section class="section container" aria-labelledby="titulo-artistas">
+        <div class="section-head">
+          <p class="eyebrow">Para descobrir</p>
+          <h2 id="titulo-artistas" class="section-title">Artistas <em>recomendados</em></h2>
+          <p class="section-sub">Vozes de vários lugares do mundo. Clique para ver as músicas no Discover.</p>
+        </div>
+        <div class="artist-grid" id="home-artists"></div>
+      </section>
+
+      <!-- Lançamentos -->
+      <section class="section container" aria-labelledby="titulo-lancamentos">
+        <div class="section-head section-head-row">
+          <div>
+            <p class="eyebrow">Novidades</p>
+            <h2 id="titulo-lancamentos" class="section-title">Lançamentos <em>em destaque</em></h2>
+          </div>
+          <a href="#descobrir" class="link-arrow">Ver todos no Discover →</a>
+        </div>
+        <div class="album-grid" id="home-releases"></div>
+      </section>
+
+      <!-- Chamada final -->
+      <section class="container">
+        <div class="cta-band">
+          <h2>Como você está se sentindo <em>hoje?</em></h2>
+          <p>Leva menos de dois minutos. Sua trilha sonora está esperando.</p>
+          <a href="#checkin" class="btn btn-light">Fazer meu check-in</a>
+        </div>
+      </section>
+    </section>
+
+
+    <!-- ===================== PÁGINA: DAILY CHECK-IN ===================== -->
+    <section id="checkin" class="page" aria-labelledby="titulo-checkin" hidden>
+      <div class="container page-head">
+        <p class="eyebrow">Sua jornada de hoje</p>
+        <h1 id="titulo-checkin" tabindex="-1" class="page-title">Daily <em>Check-in</em></h1>
+        <p class="section-sub">Responda, conte sua história, escolha uma direção e receba sua trilha sonora.</p>
+
+        <!-- Indicador das etapas da jornada -->
+        <ol class="stepper" id="stepper" aria-label="Etapas da jornada">
+          <li data-stage="quiz"><span>1</span> Check-in</li>
+          <li data-stage="story"><span>2</span> Sua história</li>
+          <li data-stage="direction"><span>3</span> Direção</li>
+          <li data-stage="soundtrack"><span>4</span> Trilha</li>
+        </ol>
+      </div>
+
+      <div class="container">
+
+        <!-- ETAPA 1: Questionário -->
+        <div class="stage panel" id="stage-quiz">
+          <div class="quiz-progress">
+            <p id="quiz-counter" class="quiz-counter" aria-live="polite">Pergunta 1 de 4</p>
+            <div class="progress-bar" aria-hidden="true"><div id="quiz-progress-fill" class="progress-fill"></div></div>
+          </div>
+
+          <form id="quiz-form" novalidate>
+            <!-- O fieldset da pergunta atual é gerado pelo JavaScript -->
+            <div id="quiz-question"></div>
+            <p id="quiz-error" class="form-error" role="alert"></p>
+            <div class="stage-actions">
+              <button type="button" id="quiz-back" class="btn btn-ghost">← Voltar</button>
+              <button type="submit" id="quiz-next" class="btn btn-primary">Próxima →</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- ETAPA 2: Tell Your Story -->
+        <div class="stage panel" id="stage-story" hidden>
+          <h2 class="stage-title">Tell Your <em>Story</em></h2>
+          <p class="stage-text">O que você está vivendo agora? Um término, uma saudade, uma conquista, um novo começo, um dia difícil ou um momento feliz. Escreva do seu jeito.</p>
+
+          <form id="story-form" novalidate>
+            <label for="story-text" class="field-label">Seu relato</label>
+            <textarea id="story-text" rows="7" maxlength="1200" aria-describedby="story-help story-count" placeholder="Ex.: Terminei um namoro de três anos e estou tentando recomeçar, mas sinto muita saudade..."></textarea>
+            <div class="field-meta">
+              <p id="story-help" class="field-help">Seu texto é analisado apenas no seu navegador.</p>
+              <p id="story-count" class="field-help">0 / 1200</p>
+            </div>
+
+            <p class="field-label small">Sem ideias? Use um exemplo:</p>
+            <div class="chip-row" id="story-examples">
+              <button type="button" class="chip" data-example="Terminei um relacionamento longo semana passada. Sinto falta da rotina que a gente tinha, mas sei que preciso seguir em frente.">Término</button>
+              <button type="button" class="chip" data-example="Hoje fui aprovado no processo seletivo que eu queria muito! Estou muito feliz e orgulhoso de tudo que consegui.">Conquista</button>
+              <button type="button" class="chip" data-example="Me mudei para uma nova cidade para começar a faculdade. É uma nova fase, mas sinto saudade da minha família.">Novo começo</button>
+              <button type="button" class="chip" data-example="Estou muito ansioso com as provas finais e a pressão está pesada. Preciso de algo que me ajude a respirar e focar.">Ansiedade</button>
+            </div>
+
+            <div class="consent">
+              <input type="checkbox" id="story-consent">
+              <label for="story-consent">Quero que o FEELS lembre o meu relato neste navegador (opcional). Sem marcar esta opção, nada é salvo.</label>
+            </div>
+            <button type="button" id="story-clear-saved" class="text-btn" hidden>Apagar relato salvo</button>
+
+            <p id="story-error" class="form-error" role="alert"></p>
+            <div class="stage-actions">
+              <button type="button" id="story-back" class="btn btn-ghost">← Voltar ao questionário</button>
+              <div class="stage-actions-right">
+                <button type="button" id="story-skip" class="btn btn-ghost">Pular etapa</button>
+                <button type="submit" class="btn btn-primary">Analisar meu relato →</button>
+              </div>
+            </div>
+          </form>
+        </div>
+
+        <!-- ETAPA 3: Choose Your Direction -->
+        <div class="stage panel" id="stage-direction" hidden>
+          <h2 class="stage-title">Choose Your <em>Direction</em></h2>
+          <div id="analysis-summary" class="analysis" aria-live="polite"></div>
+          <p class="stage-text">Para onde você quer que a música te leve?</p>
+          <div class="direction-grid" id="direction-grid"></div>
+          <div class="stage-actions">
+            <button type="button" id="direction-back" class="btn btn-ghost">← Voltar ao relato</button>
+          </div>
+        </div>
+
+        <!-- ETAPA 4: Your Soundtrack -->
+        <div class="stage" id="stage-soundtrack" hidden>
+          <div class="panel soundtrack-head">
+            <p class="eyebrow">Your Soundtrack</p>
+            <h2 class="stage-title" id="soundtrack-title">Sua trilha</h2>
+            <p class="stage-text" id="soundtrack-desc"></p>
+            <ul class="profile-list" id="profile-list"></ul>
+            <div class="stage-actions">
+              <button type="button" id="soundtrack-change" class="btn btn-ghost">Escolher outra direção</button>
+              <button type="button" id="soundtrack-restart" class="btn btn-ghost">Refazer check-in</button>
+              <a href="#descobrir" class="btn btn-primary">Explorar mais no Discover</a>
+            </div>
+          </div>
+          <ol class="song-list" id="soundtrack-list"></ol>
+          <p class="demo-note">Músicas e artistas reais. As capas são ilustrações do FEELS e o botão “Ouvir música” abre uma pesquisa no YouTube em uma nova aba.</p>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ===================== PÁGINA: DISCOVER ===================== -->
+    <section id="descobrir" class="page" aria-labelledby="titulo-descobrir" hidden>
+      <div class="container page-head">
+        <p class="eyebrow">Explore sem pressa</p>
+        <h1 id="titulo-descobrir" tabindex="-1" class="page-title"><em>Discover</em></h1>
+        <p class="section-sub">Pesquise artistas, músicas e gêneros do catálogo FEELS.</p>
+      </div>
+
+      <div class="container">
+        <form class="search-box" id="search-form" role="search" novalidate>
+          <label for="search-input" class="visually-hidden">Pesquisar artistas, músicas ou gêneros</label>
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <input type="search" id="search-input" placeholder="Busque por artista, música ou gênero..." autocomplete="off">
+          <button type="button" id="search-clear" class="text-btn">Limpar</button>
+        </form>
+
+        <div class="genre-filter" role="group" aria-label="Filtrar por gênero" id="genre-filter"></div>
+
+        <p id="search-status" class="search-status" aria-live="polite"></p>
+
+        <section class="section-sm" aria-labelledby="titulo-res-artistas">
+          <h2 id="titulo-res-artistas" class="block-title">Artistas</h2>
+          <div class="artist-grid" id="result-artists"></div>
+        </section>
+
+        <section class="section-sm" aria-labelledby="titulo-res-musicas">
+          <h2 id="titulo-res-musicas" class="block-title">Músicas</h2>
+          <ul class="track-grid" id="result-songs"></ul>
+        </section>
+
+        <section class="section" aria-labelledby="titulo-albuns">
+          <div class="section-head">
+            <p class="eyebrow">Essenciais</p>
+            <h2 id="titulo-albuns" class="section-title">Álbuns em <em>destaque</em></h2>
+          </div>
+          <div class="album-grid" id="featured-albums"></div>
+        </section>
+
+        <section class="section" aria-labelledby="titulo-novos">
+          <div class="section-head">
+            <p class="eyebrow">2024 – 2025</p>
+            <h2 id="titulo-novos" class="section-title">Novos <em>lançamentos</em></h2>
+          </div>
+          <div class="album-grid" id="all-releases"></div>
+        </section>
+
+        <section class="section" aria-labelledby="titulo-editorial">
+          <div class="section-head">
+            <p class="eyebrow">Editorial FEELS</p>
+            <h2 id="titulo-editorial" class="section-title">Recomendações <em>editoriais</em></h2>
+          </div>
+          <div class="editorial-grid" id="editorial-grid"></div>
+        </section>
+      </div>
+    </section>
+
+
+    <!-- ===================== PÁGINA: LOGIN ===================== -->
+    <section id="login" class="page" aria-labelledby="titulo-login" hidden>
+      <div class="container">
+        <div class="auth-wrap">
+          <div class="auth-visual">
+            <img src="https://images.unsplash.com/photo-1487215078519-e21cc028cb29?auto=format&fit=crop&w=900&q=70" alt="Fones de ouvido sobre um fundo preto" loading="lazy">
+            <div class="auth-visual-text">
+              <p class="hero-card-label">FEELS</p>
+              <p>Salve suas trilhas, acompanhe seus check-ins e descubra algo novo todos os dias.</p>
+            </div>
+          </div>
+
+          <div class="auth-panel panel">
+            <h1 id="titulo-login" tabindex="-1" class="page-title small">Bem-vindo ao <em>FEELS</em></h1>
+
+            <!-- Mostra quando o usuário já está "conectado" -->
+            <div id="auth-logged" hidden>
+              <p class="stage-text" id="auth-welcome"></p>
+              <div class="stage-actions">
+                <a href="#checkin" class="btn btn-primary">Ir para o check-in</a>
+                <button type="button" id="logout-btn" class="btn btn-ghost">Sair</button>
+              </div>
+            </div>
+
+            <div id="auth-forms">
+              <div class="auth-tabs" role="group" aria-label="Escolha entre entrar ou criar conta">
+                <button type="button" class="auth-tab active" id="tab-login" aria-pressed="true">Entrar</button>
+                <button type="button" class="auth-tab" id="tab-signup" aria-pressed="false">Criar conta</button>
+              </div>
+
+              <form id="auth-form" novalidate>
+                <div class="field" id="field-name" hidden>
+                  <label for="auth-name" class="field-label">Nome</label>
+                  <input type="text" id="auth-name" autocomplete="name" aria-describedby="auth-name-error">
+                  <p class="field-error" id="auth-name-error"></p>
+                </div>
+
+                <div class="field">
+                  <label for="auth-email" class="field-label">E-mail</label>
+                  <input type="email" id="auth-email" autocomplete="email" aria-describedby="auth-email-error">
+                  <p class="field-error" id="auth-email-error"></p>
+                </div>
+
+                <div class="field">
+                  <label for="auth-password" class="field-label">Senha</label>
+                  <div class="password-wrap">
+                    <input type="password" id="auth-password" autocomplete="current-password" aria-describedby="auth-password-help auth-password-error">
+                    <button type="button" id="toggle-password" class="text-btn" aria-label="Mostrar senha">Mostrar</button>
+                  </div>
+                  <p class="field-help" id="auth-password-help">Mínimo de 6 caracteres.</p>
+                  <p class="field-error" id="auth-password-error"></p>
+                </div>
+
+                <p id="auth-message" class="form-message" role="status"></p>
+                <button type="submit" id="auth-submit" class="btn btn-primary btn-block">Entrar</button>
+              </form>
+              <p class="demo-note">Página demonstrativa: não há autenticação real e nenhuma senha é armazenada.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ===================== PÁGINA: CONTATO ===================== -->
+    <section id="contato" class="page" aria-labelledby="titulo-contato" hidden>
+      <div class="container page-head">
+        <p class="eyebrow">Fale com a gente</p>
+        <h1 id="titulo-contato" tabindex="-1" class="page-title"><em>Contato</em></h1>
+        <p class="section-sub">Sugestões de artistas, dúvidas ou parcerias. Respondemos em até 2 dias úteis.</p>
+      </div>
+
+      <div class="container contact-wrap">
+        <form id="contact-form" class="panel" novalidate>
+          <div class="field-row">
+            <div class="field">
+              <label for="contact-name" class="field-label">Nome</label>
+              <input type="text" id="contact-name" autocomplete="name" aria-describedby="contact-name-error">
+              <p class="field-error" id="contact-name-error"></p>
+            </div>
+            <div class="field">
+              <label for="contact-email" class="field-label">E-mail</label>
+              <input type="email" id="contact-email" autocomplete="email" aria-describedby="contact-email-error">
+              <p class="field-error" id="contact-email-error"></p>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="contact-subject" class="field-label">Assunto</label>
+            <select id="contact-subject" aria-describedby="contact-subject-error">
+              <option value="">Selecione um assunto</option>
+              <option value="sugestao">Sugestão de artista ou música</option>
+              <option value="duvida">Dúvida sobre a plataforma</option>
+              <option value="parceria">Parcerias</option>
+              <option value="outro">Outro assunto</option>
+            </select>
+            <p class="field-error" id="contact-subject-error"></p>
+          </div>
+
+          <div class="field">
+            <label for="contact-message" class="field-label">Mensagem</label>
+            <textarea id="contact-message" rows="6" maxlength="800" aria-describedby="contact-message-help contact-message-error"></textarea>
+            <p class="field-help" id="contact-message-help">Mínimo de 10 caracteres.</p>
+            <p class="field-error" id="contact-message-error"></p>
+          </div>
+
+          <p id="contact-message-status" class="form-message" role="status"></p>
+          <button type="submit" class="btn btn-primary">Enviar mensagem</button>
+        </form>
+
+        <aside class="contact-aside">
+          <img src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=800&q=70" alt="Microfone vintage com luzes desfocadas ao fundo" loading="lazy">
+          <div class="panel">
+            <h2 class="block-title">Outros canais</h2>
+            <ul class="contact-list">
+              <li><strong>E-mail</strong><span>contato@feels.example.com</span></li>
+              <li><strong>Horário</strong><span>Segunda a sexta, 9h às 18h</span></li>
+              <li><strong>Projeto</strong><span>Disciplina de Desenvolvimento de Interfaces</span></li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================== MODAL DE PLAYLIST ===================== -->
+  <dialog id="playlist-dialog" class="dialog" aria-labelledby="dialog-title">
+    <div class="dialog-head">
+      <img id="dialog-img" src="" alt="">
+      <div>
+        <p class="eyebrow">Playlist</p>
+        <h2 id="dialog-title">Playlist</h2>
+        <p id="dialog-desc" class="stage-text"></p>
+      </div>
+      <button type="button" class="round-btn dialog-close" id="dialog-close" aria-label="Fechar playlist">✕</button>
+    </div>
+    <ol class="dialog-list" id="dialog-list"></ol>
+  </dialog>
+
+  <!-- ===================== RODAPÉ ===================== -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <a href="#inicio" class="logo" aria-label="FEELS, ir para a página inicial">
+          <span class="logo-mark" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
+          <span class="logo-text">FEELS</span>
+        </a>
+        <p class="footer-slogan">Every feeling has a soundtrack.</p>
+        <p class="footer-text">Plataforma de descoberta musical que conecta músicas, artistas e playlists aos seus sentimentos e momentos.</p>
+      </div>
+
+      <nav aria-label="Navegação do rodapé">
+        <h2 class="footer-title">Navegação</h2>
+        <ul class="footer-links">
+          <li><a href="#inicio">Início</a></li>
+          <li><a href="#checkin">Daily Check-in</a></li>
+          <li><a href="#descobrir">Discover</a></li>
+          <li><a href="#login">Entrar / Criar conta</a></li>
+          <li><a href="#contato">Contato</a></li>
+        </ul>
+      </nav>
+
+      <div>
+        <h2 class="footer-title">Sobre o projeto</h2>
+        <p class="footer-text">Projeto acadêmico da disciplina de Desenvolvimento de Interfaces, feito com HTML, CSS e JavaScript puro. As músicas são reais; as capas são ilustrativas.</p>
+      </div>
+
+      <div>
+        <h2 class="footer-title">Contato</h2>
+        <p class="footer-text">contato@feels.example.com</p>
+        <p class="footer-text"><a href="#contato">Enviar uma mensagem →</a></p>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>© <span id="year">2026</span> FEELS. Todos os direitos reservados.</p>
+      <p>Fotos: Unsplash.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
