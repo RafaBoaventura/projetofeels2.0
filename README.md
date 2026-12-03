@@ -6,6 +6,32 @@ Projeto acadêmico da disciplina de **Desenvolvimento de Interfaces**, feito ape
 
 ---
 
+## Introdução
+
+### O que é
+
+O **FEELS** é uma plataforma web de descoberta musical guiada por sentimentos e momentos do dia. Em vez de começar pelo gênero ou pelo histórico do que a pessoa já ouviu, ele começa com uma pergunta simples: **como você está se sentindo agora?**
+
+### O que faz / para que serve
+
+- **Daily Check-in:** em 4 etapas curtas (questionário, relato, escolha de direção e trilha), o usuário conta como está e recebe uma trilha sonora com **8 músicas** escolhidas para aquele momento.
+- **Explica cada recomendação:** cada música vem com o motivo da escolha ("Por que essa música?") e com explicações sobre **letra, melodia e atmosfera**, além de um botão para ouvir no YouTube.
+- **Discover:** catálogo com busca por artista, música ou gênero, filtros rápidos, álbuns em destaque e lançamentos.
+- **Para que serve:** ajudar quem abre um aplicativo de música e não sabe o que ouvir, e quem quer **sair da bolha** e conhecer artistas e gêneros novos que combinem com o que está sentindo.
+
+### Valor e diferencial
+
+- **Começa pelo sentimento, não pelo histórico:** a recomendação nasce do momento da pessoa, não do que ela já ouviu.
+- **Recomendação transparente:** o usuário entende por que cada música foi escolhida.
+- **Foco em descoberta:** a trilha mistura gêneros (no máximo 2 músicas do mesmo gênero) e artistas de vários países.
+- **Acessível para todos:** segue a WCAG (nível AA), com modo claro/escuro, ajuste de fonte (`A-`, `A`, `A+`), navegação completa pelo teclado e contraste alto.
+- **Leve e sem dependências:** feito com HTML, CSS e JavaScript puro, sem frameworks.
+
+### Frase de impacto (slogan)
+
+> ## *Every feeling has a soundtrack.*
+> Todo sentimento tem uma trilha sonora. O FEELS ajuda você a encontrar a sua.
+
 ## Como executar
 
 1. Baixe ou copie a pasta do projeto.
